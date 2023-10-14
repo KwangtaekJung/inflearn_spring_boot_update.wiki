@@ -8,15 +8,34 @@
 13 강 ∙ 2시간 6분
 - 강의 자료
 - 스프링 부트 2.1 변경 내역 소개
-11:23
+  - https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.1-Release-Notes
+  - 출시일: 2018년 10월
+  - 자바 11 지원
+  - Spring Framework 5.1
+  - Spring Data JPA, lazy 모드 지원
+  - 의존성 변경
+  - Bean Overriding을 기본으로 허용하지 않도록 변경
+  - Actuator에 "/info"와 "/health"공개하도록 바뀜
+  - 프로퍼티 변경
+  - 로깅 그룹
 - 의존성 변경
-07:05
+  - Spring Framework 5.0 -> Spring Framework 5.1
+  - JUnit 4.12 -> JUint 5.2
+  - Tomcat 8.5.39 -> Tomcat 9
+    - BIO -> NIO
+  - Hibernate 5.2 -> Hibernate 5.3
+    - suport JPA 2.2
 - Spring-JCL
-13:35
+  - Logging Facade
+    - JCL: Runtime에 Logger 선택, 문제가 많음 -> 현재는 사용되지 않음.
+    - SLF4J: Compile에 Logger 선택
+  - Logger
+    - JUL
+    - Log4j
+    - Log4j2
+    - Logback
 - 로거 변경하기
-10:45
 - 빈 오버라이딩 기본 설정 변경
-13:42
 - 자동 설정 지원
 17:35
 - 프로퍼티 변경
