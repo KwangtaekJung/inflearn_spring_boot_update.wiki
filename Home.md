@@ -62,7 +62,11 @@
     - Property를 변경해서 Bean Overriding을 허용할 수도 있지만 자동 설정에서 Condition* 애노테이션을 이용하는 것을 더 권장한.
       - spring.main.allow-bean-definition-overriding=true
 - 자동 설정 지원
-  - 
+  - TaskExecutionAutoConfiguration
+    - @EnableAsync / @Async
+  - TAskSchedulingAutoConfiguration
+    - @EnableScheduling / @Scheduled
+  - spring-boot-starter-data-jdbc
 - 프로퍼티 변경
 - 프로퍼티 마이그레이터
 - JUnit 5
