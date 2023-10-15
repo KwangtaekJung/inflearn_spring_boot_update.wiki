@@ -26,14 +26,34 @@
   - Hibernate 5.2 -> Hibernate 5.3
     - suport JPA 2.2
 - Spring-JCL
-  - Logging Facade
-    - JCL: Runtime에 Logger 선택, 문제가 많음 -> 현재는 사용되지 않음.
-    - SLF4J: Compile에 Logger 선택
-  - Logger
-    - JUL
-    - Log4j
-    - Log4j2
-    - Logback
+  - 기본 개념
+    - Logging Facade
+      - JCL (Jakarta Commons Logging)
+        - Runtime에 Logger 선택(binding 한다), 문제가 많았음 -> 현재는 거의 사용되지 않음.
+      - SLF4J: Compile에 Logger 선택
+    - Logger
+      - JUL / Log4j / Log4j2 / Logback
+  - 문제1. 기존에 이미 다른 로깅 퍼사드나 로거를 사용중인  프로젝트는 어떻게?
+    - Bridge를 사용한다.
+      - App -> JCL -> JCL-over-SLF4J -> SLF4J -> Binder -> Logger
+  - 문제2. classpath에 여러 Logg가 설정되어 있을 경우, SLF4J가 사용할 로거는 어떻게 정하나?
+    - Binder를 사용한다.
+      - App -> SLF4J -> Log4J-SLF4J -> Log4j2
+      - App -> SLF4J -> logback-classic -> Logback
+  - Spring-JCL의 등장 
+    - Bridge 겸 Binder이다
+    - JCL-over-SLF4J 대체제
+      - classpath에 Log4J2가 있다면 JCL을 사용한 코드가 Log4j2를 사용한다.
+      - classpath에 SLF4J가 있다면 JCL을 사용한 코드가 SLF4J를 사용한다.
+    - `Log42를 사용할 때는 별다른 브릿지나 바인더가 필요 없다.`
+    - `SLF4J를 사용할 때에도 JCL을 굳이 exclusion하거나 JCL용 브릿지를 추가할 필요 없다.`
+  - Spring Boot 2.x 로깅 시스템
+    - App -> SLF4J -> logback-classic -> Logback
+    - spring-core
+      - spring-jcl
+    - spring-boot-starter-logging
+      - logback-classic
+
 - 로거 변경하기
 - 빈 오버라이딩 기본 설정 변경
 - 자동 설정 지원
