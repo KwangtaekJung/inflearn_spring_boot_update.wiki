@@ -53,23 +53,22 @@
       - spring-jcl
     - spring-boot-starter-logging
       - logback-classic
-
 - 로거 변경하기
 - 빈 오버라이딩 기본 설정 변경
+  - Spring Boot의 Bean 등록
+    - application에 정의한 Bean 등록
+    - 자동 설정이 제공하는 빈 등록
+  - 자동 설정 과정에서 기존 빈을 overriding 할 수 있던 부분이 허용하지 않도록 변경되었다.
+    - Property를 변경해서 Bean Overriding을 허용할 수도 있지만 자동 설정에서 Condition* 애노테이션을 이용하는 것을 더 권장한.
+      - spring.main.allow-bean-definition-overriding=true
 - 자동 설정 지원
-17:35
+  - 
 - 프로퍼티 변경
-09:15
 - 프로퍼티 마이그레이터
-08:21
 - JUnit 5
-12:47
 - DataSize
-04:40
 - 로그 그룹
-07:16
 - Actuator 관련 변경
-10:15
 
 ## 섹션 1. 스프링 부트 2.2
 8 강 ∙ 1시간 8분
