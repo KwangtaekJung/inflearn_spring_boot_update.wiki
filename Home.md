@@ -68,7 +68,12 @@
     - @EnableScheduling / @Scheduled
   - spring-boot-starter-data-jdbc
 - 프로퍼티 변경
+  - https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.1.0-Configuration-Changelog
+  - spring.data.jpa.repositories.bootstrap-mode=defered / lazy
 - 프로퍼티 마이그레이터
+  - spring-boot-properties-migrator
+    - property가 어떻게 변경되었는지 알려주는 툴
+    - 기존 deprecated된 설정도 동작하게 해준다.
 - JUnit 5
 - DataSize
 - 로그 그룹
