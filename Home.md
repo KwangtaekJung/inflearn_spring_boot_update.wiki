@@ -75,8 +75,19 @@
     - property가 어떻게 변경되었는지 알려주는 툴
     - 기존 deprecated된 설정도 동작하게 해준다.
 - JUnit 5
+  - Spring-Boot 2.1을 사용한다고 JUnit5가 기본 들어있지는 않다는 에 유의할 것.
+  - https://junit.org/junit5/docs/current/user-guide/
 - DataSize
+  - org.springframework.util.unit.DataSize
 - 로그 그룹
+  - 로그 그룹을 직접 만들 수 있다.
+    - logging.group.XXX=org.springframework.data, org.hibernate, javax.persistence
+      - 만든 로그 그룹에 레벨을 설정하면 그룹 전체에 다 적용된다.
+      - logging.level.XXX=debug
+  - 미리 만들어 놓은 로그 그룹을 이용할 수도 있다.
+    - logging.level.web=DEBUG
+    - logging.level.sql=DEBUG
+      - logging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE `=> SQL내 파라미터 출력`
 - Actuator 관련 변경
 
 ## 섹션 1. 스프링 부트 2.2
