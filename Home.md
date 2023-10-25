@@ -75,7 +75,8 @@
     - property가 어떻게 변경되었는지 알려주는 툴
     - 기존 deprecated된 설정도 동작하게 해준다.
 - JUnit 5
-  - Spring-Boot 2.1을 사용한다고 JUnit5가 기본 들어있지는 않다는 에 유의할 것.
+  - Spring-Boot 2.1을 사용한다고 JUnit5가 기본 들어있지는 않다는 점에 유의할 것.
+    - 명시적으로 JUnit5 의존성 추가 필요함. (org.junit.jupiter/junit-jupiter-api)
   - https://junit.org/junit5/docs/current/user-guide/
 - DataSize
   - org.springframework.util.unit.DataSize
