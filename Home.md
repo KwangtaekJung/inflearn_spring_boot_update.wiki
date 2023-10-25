@@ -89,7 +89,11 @@
     - logging.level.sql=DEBUG
       - logging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE `=> SQL내 파라미터 출력`
 - Actuator 관련 변경
-
+  - /info, /health endpoint가 Spring Security를 추가하더라도 기본적으로 노출됨.
+  - /info 정보 추가
+    - 사용자가 정의한 값을 포함한 info.xxx의 모든 Properties
+    - git.properties `-> build plugin 추가 필요함`
+    - META-INF/build-info.properties `-> build maven plugin에 build-info goal 추가 필요`
 ## 섹션 1. 스프링 부트 2.2
 8 강 ∙ 1시간 8분
 - 스프링 부트 2.2 변경 내역 소개
