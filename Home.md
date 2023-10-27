@@ -127,8 +127,27 @@
     - logging.file -> logging.file.name
     - logging.path -> logging.file.path
 - 성능 개선
-- @ConfigurationProperties 개선 1부
-- @ConfigurationProperties 개선 2부
+  - Spring Boot Application을 최대한 빠르게 띄우고 싶다면?
+    - @Configuration(proxyBeanMethods = flase)
+    - spring.main.lazy-initialization=true
+    - spirng.data.jpa.repositories.bootstrap-mode=lazy
+    - spring.jmx.enabled=false (by default)
+  - 초기 구동 시간의 개선이므로 실제 요청 처리 시점에 지연이 발생할 수 있고 초기 구동 시 발생해야 할 문제점이 애플리케이션 동작 에 발생할 수 있다.
+- @ConfigurationProperties 개선
+  - Properties로 선언한 값들을 Bean 형태로 등록해서 꺼내 쓰기 위한 기능인데,
+    - MyProperties.class 정의 후 @ConfigurationProperties(predix = 'myinfo')를 붙인다.
+      - Bean으로 등록하기 위해... 
+        - MyProperties.class에 @Component를 또 추가하거나 또는
+        - @EnableConfigurationProperties(MyProperties.class)에 하나 하나 적어줘야 한다.
+    - 개선
+      - @ConfigurationPropertiesScan을 붙이면 Bean으로 자동 등록해준다.
+  - Immutable @ConfigurationProperties 지원
+    - MyProperties.class에 setter가 있어서 사용자가 선언한 properties 값들이 아닌 다른 값으로 변경할 수 있다.
+    - 개선
+      - @ConstructorBinding
+      - 생성자를 통해 properties vlaues들을 binding 하므로 setter를 없앨 수 있다. Immutable 하게 만들 수 있다.
+        - 기존에는 Setter를 통해서 Binding 기능을 지원했음. 
+
 - Actuator, health 엔드포인트 변경
 
 ## 섹션 2. 스프링 부트 2.3
