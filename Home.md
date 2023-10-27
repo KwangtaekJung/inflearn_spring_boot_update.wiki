@@ -91,7 +91,7 @@
       - logging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE `=> SQL내 파라미터 출력`
 - Actuator 관련 변경
   - /info, /health endpoint가 Spring Security를 추가하더라도 기본적으로 노출됨.
-  - /info 정보 추가
+  - /info 정보 추가 방법
     - 사용자가 정의한 값을 포함한 info.xxx의 모든 Properties
     - git.properties `-> build plugin 추가 필요함`
     - META-INF/build-info.properties `-> build maven plugin에 build-info goal 추가 필요`
@@ -135,7 +135,7 @@
   - 초기 구동 시간의 개선이므로 실제 요청 처리 시점에 지연이 발생할 수 있고 초기 구동 시 발생해야 할 문제점이 애플리케이션 동작 에 발생할 수 있다.
 - @ConfigurationProperties 개선
   - Properties로 선언한 값들을 Bean 형태로 등록해서 꺼내 쓰기 위한 기능인데,
-    - MyProperties.class 정의 후 @ConfigurationProperties(predix = 'myinfo')를 붙인다.
+    - MyProperties.class 정의 후 @ConfigurationProperties(predix = 'XXXXX')를 붙인다.
       - Bean으로 등록하기 위해... 
         - MyProperties.class에 @Component를 또 추가하거나 또는
         - @EnableConfigurationProperties(MyProperties.class)에 하나 하나 적어줘야 한다.
@@ -147,53 +147,49 @@
       - @ConstructorBinding
       - 생성자를 통해 properties vlaues들을 binding 하므로 setter를 없앨 수 있다. Immutable 하게 만들 수 있다.
         - 기존에는 Setter를 통해서 Binding 기능을 지원했음. 
-
 - Actuator, health 엔드포인트 변경
+  - health endpoint 원래 기능 요약
+    - Spring Boot가 기본으로 다양한 구현체를 제공한다.
+    - HealthContributor를 이용해서 사용자가 커스텀한 Health를 추가할 수 있다.
+    - 좀 더 세부적인 내용 출력하는 방법
+      - management.endpoint.health.show-detailes=always
+      - management.endpoint.health.show-components=always
+  - Spring Boot 2.2에서 변경 사항
+    - /actuator/health 응답이 details에서 components로 변경됨.
+      - Actuator 버전 헤더를 이용해서 이전 버전의 응답을 받을 수 있다.
+      - `curl -H "Accept: application/vnd.spring-boot.actuator.v3+json" http://localhost:8080/actuator/health`
+    - health 그룹 지정 가능 (로그 그룹 지정하는 것과 비슷하다.)
+      - management.endpoint.health.group.server.include=db,ping
+      - management.endpoint.helath.server.show-deatils=always
 
 ## 섹션 2. 스프링 부트 2.3
 12 강 ∙ 2시간
 - 스프링 부트 2.3 변경 내역 소개
-01:52
+  - https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.3-Release-Notes
+  - 출시일: 2020년 5월
+  - Java 14 support
+
 - 의존성 및 프로퍼티 변경
-13:13
 - 스프링 부트 애플리케이션 도커 이미지 만들기
-18:01
 - 보다 효율적인 도커 이미지 만들기
-11:11
 - 스프링 부트로 효율적인 도커 이미지 만들기
-17:38
 - Graceful 셧다운
-10:01
 - Liveness와 Readiness 1부
-07:55
 - Liveness와 Readiness 2부
-12:29
 - Liveness와 Readiness 쿠버네티스 연동
-12:04
 - @ConfigurationProperties 퀴즈
-04:37
 - Actuator, configprops 엔드포인트 개선
-06:15
 - Properties 파일에 한글을 쓰면 왜 깨질까
-04:54
+
 
 ## 섹션 3. 스프링 부트 2.4
 9 강 ∙ 1시간 16분
 - 스프링 부트 2.4 변경 내역 소개
-07:08
 - 의존성과 프로퍼티 변경
-12:13
 - 설정 파일 처리 방식 변경
-17:16
 - 설정 파일 추가
-06:00
 - Configuration Tree 지원
-04:58
 - 스프링 부트와 쿠버네티스 ConfigMap 연동
-12:12
 - 클라우드 플랫폼 기반 설정
-04:23
 - 프로파일 그룹
-04:49
 - 설정 파일 변경 마무리
-07:09
