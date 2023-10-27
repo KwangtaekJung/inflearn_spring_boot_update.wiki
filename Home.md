@@ -98,21 +98,19 @@
 ## 섹션 1. 스프링 부트 2.2
 8 강 ∙ 1시간 8분
 - 스프링 부트 2.2 변경 내역 소개
-03:53
+  - 출시일: 2019년 10월
+  - Java 13도 지원함. (최소 Java 버전은 8)
+  - 의존성 변경
+  - 초기화 지연을 통해 애플리케이션 구동 시간 줄이는 기능 추가
+  - Immutable @ConfigurationProperties
+  - Actuator, health 그룹 지원
 - 스프링 HATEOAS API 변경 내역
-06:21
 - 의존성 및 프로퍼티 변경 1부
-05:58
 - 의존성 및 프로퍼티 변경 2부
-11:57
 - 성능 개선
-16:30
 - @ConfigurationProperties 개선 1부
-07:00
 - @ConfigurationProperties 개선 2부
-06:23
 - Actuator, health 엔드포인트 변경
-10:12
 
 ## 섹션 2. 스프링 부트 2.3
 12 강 ∙ 2시간
