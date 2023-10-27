@@ -98,15 +98,34 @@
 ## 섹션 1. 스프링 부트 2.2
 8 강 ∙ 1시간 8분
 - 스프링 부트 2.2 변경 내역 소개
+  - https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.2-Release-Notes
   - 출시일: 2019년 10월
-  - Java 13도 지원함. (최소 Java 버전은 8)
+  - Java 13 Support
+    - Spring Boot 2.2 adds support for Java 13. Java 8 and 11 are also supported.
   - 의존성 변경
   - 초기화 지연을 통해 애플리케이션 구동 시간 줄이는 기능 추가
   - Immutable @ConfigurationProperties
   - Actuator, health 그룹 지원
 - 스프링 HATEOAS API 변경 내역
-- 의존성 및 프로퍼티 변경 1부
-- 의존성 및 프로퍼티 변경 2부
+  - Spring Hateoas 0.25 -> 1.0.*
+- 의존성 및 프로퍼티 변경
+  - 의존성 변경
+    - SpringFramework 5.1 -> 5.2
+      - Spring WebFlux 기반 코틀린 코루틴 지원
+      - RSocket 지원
+      - R2DBC 지원: https://r2dbc.io 
+      - JUnit Jupiter 5.7 지원
+      - @Configuration에 proxyBeanMethods 속성 추가
+        - @Configuration 객체도 주입 받을 수 있고 하위에 선언되어 있는 Bean들에 대한 제어를 위해 사용된다.
+          - ex) @Autowired MyAppConfiguration myAppConfiguration `-> 굳이 이렇게 쓰는 경우가 있는가?`
+        - 그냥 @Configuratino 하위에 @Bean으로 선언한 객체를 주입받아서 사용하는게 일반적일것 같다.
+    - Spring Security 5.2
+    - Spring Data Moore
+    - JUnit 5 
+      - spring-boot-starter-test now provides JUnit 5 by default.
+  - Property 변경 (Deprecations in Spring Boot 2.2)
+    - logging.file -> logging.file.name
+    - logging.path -> logging.file.path
 - 성능 개선
 - @ConfigurationProperties 개선 1부
 - @ConfigurationProperties 개선 2부
