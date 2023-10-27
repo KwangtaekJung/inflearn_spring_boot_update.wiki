@@ -170,6 +170,21 @@
   - Java 14 support
 
 - 의존성 및 프로퍼티 변경
+  - 의존성 변경
+    - Spring-Boot-Starter-Web에서 Spring-Boot-Starter-Validation 모듈을 가져오지 않도록 변경됨. 
+    - Spring Data Neumann
+    - Jackson 2.11
+      - Data와 Calendar 기본 포멧 중에 timezone 표현하는 방법이 표준에 맞도록 변경됨.
+      - 필드 이름 없이 Array 만들지 못하도록 변경됨.
+    - Spring Security 5.3
+    - JUint Jupiter 5.6
+    - Mockito 3.3
+  - Properties 변경
+    - https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.3.0-Configuration-Changelog
+    - Period 지원
+    - spring.data.jpa.repositories.bootstrap-mode 기본으로 deferred 모드(application 구동 후 실제 실행 시점에 로드하는 방식)
+    - 업그레이드 시에 properties-migrator를 이용해 변경해야 하는 프로퍼티를 확인하는 것이 좋다.
+      - spring-boot-properties-migrator
 - 스프링 부트 애플리케이션 도커 이미지 만들기
 - 보다 효율적인 도커 이미지 만들기
 - 스프링 부트로 효율적인 도커 이미지 만들기
