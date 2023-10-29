@@ -204,6 +204,10 @@
     - spring-boot-maven-plugin에 build-image goal을 추가한다.
     - https://docs.spring.io/spring-boot/docs/2.3.0.RELEASE/maven-plugin/reference/html/#build-image
 - Graceful 셧다운
+  - This stop processing uses a timeout which provides a grace period during which existing requests will be allowed to complete but no new requests will be permitted.
+  - server.shutdown=graceful
+  - spring.lifecycle.timeout-per-shutdown-phase=20s
+  - https://docs.spring.io/spring-boot/docs/2.3.0.RELEASE/reference/html/spring-boot-features.html#boot-features-graceful-shutdown
 - Liveness와 Readiness 1부
 - Liveness와 Readiness 2부
 - Liveness와 Readiness 쿠버네티스 연동
