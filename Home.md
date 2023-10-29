@@ -186,8 +186,23 @@
     - 업그레이드 시에 properties-migrator를 이용해 변경해야 하는 프로퍼티를 확인하는 것이 좋다.
       - spring-boot-properties-migrator
 - 스프링 부트 애플리케이션 도커 이미지 만들기
+  - mvn clean package
+  - docker build -t XXXX .
+  - docker run --rm -p 8080:8080 XXXX
 - 보다 효율적인 도커 이미지 만들기
+  - 변하지 않는 것부터 레이어로 쌓는다. -> 변하지 않는 것은 캐쉬를 이용하기 때문에 빌드 시 효율적이다.
 - 스프링 부트로 효율적인 도커 이미지 만들기
+  - Spring Boot 2.3 계층형 빌드 설정
+    - 설정 방법: maven plugin에 layers 설정 추가
+    - https://docs.spring.io/spring-boot/docs/2.3.0.RELEASE/maven-plugin/reference/html/#repackage-layers
+    - 계층형 빌드 실행하기
+      - java -Djarmode=layertools -jar XXXX.jar
+  - Docker Image 만드는 방법
+    - 방법1) Dockerfile에 계층 형태로 설정하여 docker build를 통해서 build image 만든다.
+    - 방법2) Dockerfile 없이 maven spring boot plugin에서 제공하는 mvn spring-boot:build-image 이용한다.
+  - package 시 docker image도 항상 만들기를 원한다면,
+    - spring-boot-maven-plugin에 build-image goal을 추가한다.
+    - https://docs.spring.io/spring-boot/docs/2.3.0.RELEASE/maven-plugin/reference/html/#build-image
 - Graceful 셧다운
 - Liveness와 Readiness 1부
 - Liveness와 Readiness 2부
