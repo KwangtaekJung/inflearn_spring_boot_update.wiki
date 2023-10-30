@@ -208,13 +208,25 @@
   - server.shutdown=graceful
   - spring.lifecycle.timeout-per-shutdown-phase=20s
   - https://docs.spring.io/spring-boot/docs/2.3.0.RELEASE/reference/html/spring-boot-features.html#boot-features-graceful-shutdown
-- Liveness와 Readiness 1부
-- Liveness와 Readiness 2부
+- Liveness와 Readiness
+  - Liveness
+  - Readiness
+  - 내부에서 상태 정보 조회하기
+  - 밖에서 상태 정보 조회하기
+    - management.endpoint.health.probes.enabled=true
 - Liveness와 Readiness 쿠버네티스 연동
+  - Spring Boot 애플리케이션 이벤트에 따라 Liveness와 Readiness가 달라진다.
+    - 쿠버네티스의 LivenessProbe
+    - 쿠버네티스의 ReadinessProbe
+  - kubectl delete -f demo.yaml
+  - `kubectl apply -f demo.yaml`
+    - kubectl get deployment.apps
+    - kubectl get service
+    - kubectl get pods
+  - https://github.com/whiteship/demo-springboot23
 - @ConfigurationProperties 퀴즈
 - Actuator, configprops 엔드포인트 개선
 - Properties 파일에 한글을 쓰면 왜 깨질까
-
 
 ## 섹션 3. 스프링 부트 2.4
 9 강 ∙ 1시간 16분
