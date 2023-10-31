@@ -231,10 +231,10 @@
   - management.endpoints.web.exposure.include=configprops
 - Properties 파일에 한글을 쓰면 왜 깨질까
   - Java가 properties 파일을 ISO 8859-1로 인코딩하기 때문이다.
-  - Intellij에서 해당 파일을 읽어서 우리에게 보여줄 때 UTF-8로 인코딩하도록 설정할 수 있다. `Defaut encoding for properties files: UTF-8`
-  - 우리에게 보여줄때만 제대로 보여준다. 파일 자체는 ISO-8859-1로 되어 있어서 ApplicationRunner에서 출력해보면 한글은 깨진다.
+  - Intellij에서 properties 파일을 UTF-8로 인코딩하도록 설정할 수 있다. `Defaut encoding for properties files: UTF-8`
+  - 하지만 이것은 Intellij에서 볼때만 제대로 보여진다. Java는 ISO-8859-1로 인코딩하기 때문에 ApplicationRunner에서 출력해보면 한글은 깨진다.
   - 파일 자체를 unicode 형태로 저장하도록 설정해야한다. `Transparent native-to-ascii conversion`
-  - (주의점) 설정을 변경한 후 다시 properties 파일에 한글을 입력해야 unicode 형태로 다시 저장된다. 
+  - (주의점) 설정을 변경한 후 다시 properties에 한글을 입력해야 unicode 형태로 다시 저장된다. 
   - https://docs.oracle.com/javase/6/docs/api/java/util/Properties.html
 
 ## 섹션 3. 스프링 부트 2.4
