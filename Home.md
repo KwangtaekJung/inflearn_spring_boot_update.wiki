@@ -210,14 +210,20 @@
   - https://docs.spring.io/spring-boot/docs/2.3.0.RELEASE/reference/html/spring-boot-features.html#boot-features-graceful-shutdown
 - Liveness와 Readiness
   - Liveness
+    - 애플리케이션이 살아있는가?
   - Readiness
+    - 요청을 받을 준비가 되었는가?
   - 내부에서 상태 정보 조회하기
+    - https://docs.spring.io/spring-boot/docs/current/reference/html/features.html#features.spring-application.application-availability
   - 밖에서 상태 정보 조회하기
     - management.endpoint.health.probes.enabled=true
-- Liveness와 Readiness 쿠버네티스 연동
+- Liveness와 Readiness 쿠버네티스 연동kube
+  - https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
   - Spring Boot 애플리케이션 이벤트에 따라 Liveness와 Readiness가 달라진다.
     - 쿠버네티스의 LivenessProbe
+      - 특정 횟수(기본값 3회) 이상 Liveness 상태가 안 좋은 경우 해당 애플리케이션을 제시작한다.
     - 쿠버네티스의 ReadinessProbe
+      - Readiness 상태가 아 좋은 경우 해당 pod로 요청을 보내지 않는다.
   - kubectl delete -f demo.yaml
   - `kubectl apply -f demo.yaml`
     - kubectl get deployment.apps
