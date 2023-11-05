@@ -260,8 +260,14 @@
     - 현재 설정을 적용할 프로파일: spring.config.activate.on-profile
     - 특정 프로파일을 사용하거나 추가하는 설정: spring.profiles.active, spring.profiles.include
 - 설정 파일 추가
-- Configuration Tree 지원
+  - spring.config.import
+  - Configuration Tree 지원
 - 스프링 부트와 쿠버네티스 ConfigMap 연동
+  - Optional 접두어와 쿠버네티스가 지원하는 ConfigMap을 연동하여 쿠버네티스로 구동 시 특정한 프로퍼티를 읽도록 설정할 수 있다.
+  - https://kubernetes.io/docs/concepts/storage/volumes/#configmap
+    - 쿠버네티스가 지원하는 볼륨 주에 하나로 설정 데이터를 Pod에 추가하는 방법을 제공한다.
+    - 특정 환경에 종속적인 값들을 컨테이너와 분리할 수 있다.
+
 - 클라우드 플랫폼 기반 설정
 - 프로파일 그룹
 - 설정 파일 변경 마무리
