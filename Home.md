@@ -231,17 +231,34 @@
   - management.endpoints.web.exposure.include=configprops
 - Properties 파일에 한글을 쓰면 왜 깨질까
   - Java가 properties 파일을 ISO 8859-1로 인코딩하기 때문이다.
+    - https://docs.oracle.com/javase/6/docs/api/java/util/Properties.html
   - Intellij에서 properties 파일을 UTF-8로 인코딩하도록 설정할 수 있다. `Defaut encoding for properties files: UTF-8`
   - 하지만 이것은 Intellij에서 볼때만 제대로 보여진다. Java는 ISO-8859-1로 인코딩하기 때문에 ApplicationRunner에서 출력해보면 한글은 깨진다.
   - 파일 자체를 unicode 형태로 저장하도록 설정해야한다. `Transparent native-to-ascii conversion`
   - (주의점) 설정을 변경한 후 다시 properties에 한글을 입력해야 unicode 형태로 다시 저장된다. 
-  - https://docs.oracle.com/javase/6/docs/api/java/util/Properties.html
 
 ## 섹션 3. 스프링 부트 2.4
 9 강 ∙ 1시간 16분
 - 스프링 부트 2.4 변경 내역 소개
+  - https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.4-Release-Notes
 - 의존성과 프로퍼티 변경
+  - 의존성 변경
+    - Spring Framework 5.3
+    - Spring Data 2020.0
+    - Spring Batch 4.3
+  - 프로퍼티 변경
+    - https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.4.0-Configuration-Changelog
+      - spring.profiles -> spring.config.activate.on-profile
 - 설정 파일 처리 방식 변경
+  - 기존 application.properties와 application.yaml의 문제들
+    - 문제1. application.properties에는 여러 문서를 표현할 수 없다.
+    - 문제2. spring.profiles 이름이 모호하다.
+    - 문제3. 설정을 읽어들이는 순서가 복잡하다.
+  - 문제1 해결: 스프링 부트 2.4 부터는 application.properties도 파일 하나에 여러 문서를 표현할 수 있다.
+  - 문제2 해결: spring.profiles 대신 보다 직관적인 spring.config.activate.on-profile를 사용한다.
+  - 문제3 해결: 특정 프로파일을 사용하거나 추가하는 설정과 현재 설정ㅇㄹ 저굥할 프로파일을 같이 사용할 수 없다.
+    - 현재 설정을 적용할 프로파일: spring.config.activate.on-profile
+    - 특정 프로파일을 사용하거나 추가하는 설정: spring.profiles.active, spring.profiles.include
 - 설정 파일 추가
 - Configuration Tree 지원
 - 스프링 부트와 쿠버네티스 ConfigMap 연동
