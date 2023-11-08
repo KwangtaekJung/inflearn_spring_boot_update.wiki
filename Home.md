@@ -275,5 +275,8 @@
     - 특정 환경에 종속적인 값들을 컨테이너와 분리할 수 있다.
 
 - 클라우드 플랫폼 기반 설정
+  - spring.config.activate.on-cloud-platform=XXXXX
 - 프로파일 그룹
+  - spring.profiles.group.XXX=dev,local
+
 - 설정 파일 변경 마무리
